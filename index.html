@@ -8,13 +8,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap');
-
-:root {
-  --bg:#080a07; --s1:#0f130e; --s2:#161c14;
-  --accent:#b8f060; --accent2:#6edc8a;
-  --red:#ff4545; --orange:#ffaa00;
-  --text:#ddecd5; --muted:#4a5e42; --border:rgba(184,240,96,0.12);
-}
+:root{--bg:#080a07;--s1:#0f130e;--s2:#161c14;--accent:#b8f060;--accent2:#6edc8a;--red:#ff4545;--orange:#ffaa00;--text:#ddecd5;--muted:#4a5e42;--border:rgba(184,240,96,0.12);}
 *{margin:0;padding:0;box-sizing:border-box;}
 body{font-family:'Syne',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
 
@@ -35,7 +29,7 @@ body{font-family:'Syne',sans-serif;background:var(--bg);color:var(--text);min-he
 .pill{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;padding:7px 14px;border:1px solid var(--border);background:rgba(184,240,96,.04);color:var(--accent2);animation:fadeUp .5s ease both;}
 .pill:nth-child(1){animation-delay:.6s}.pill:nth-child(2){animation-delay:.8s}.pill:nth-child(3){animation-delay:1s}.pill:nth-child(4){animation-delay:1.2s}
 @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.iloader{position:relative;width:220px;}
+.iloader{width:220px;}
 .ilabel{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--muted);text-align:center;margin-bottom:8px;}
 .itrack{height:2px;background:rgba(184,240,96,.12);border-radius:2px;overflow:hidden;}
 .ifill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));animation:fill10 10s linear forwards;box-shadow:0 0 8px var(--accent);}
@@ -50,38 +44,30 @@ body{font-family:'Syne',sans-serif;background:var(--bg);color:var(--text);min-he
 .tab{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;padding:8px 18px;background:none;border:1px solid transparent;color:var(--muted);cursor:pointer;transition:all .2s;}
 .tab:hover{color:var(--text);border-color:var(--border);}
 .tab.on{background:rgba(184,240,96,.08);border-color:var(--accent);color:var(--accent);}
-
-.page{display:none;padding:44px 36px;max-width:1080px;margin:0 auto;animation:fadeUp .4s ease;}
+.page{display:none;padding:44px 36px;max-width:1100px;margin:0 auto;animation:fadeUp .4s ease;}
 .page.on{display:block;}
-
 .pg-tag{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:4px;color:var(--accent);margin-bottom:10px;}
 .pg-title{font-size:clamp(26px,5vw,42px);font-weight:800;letter-spacing:-1px;margin-bottom:32px;}
 .pg-title b{color:var(--accent);font-weight:inherit;}
-
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px;}
 .sbox{background:var(--s1);border:1px solid var(--border);padding:20px;text-align:center;}
 .sbox-n{font-family:'DM Mono',monospace;font-size:30px;color:var(--accent);}
 .sbox-l{font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:4px;}
-
 .evt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;}
 .evt-card{background:var(--s1);border:1px solid var(--border);padding:22px;cursor:pointer;transition:all .2s;position:relative;}
-.evt-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 8px 28px rgba(184,240,96,.08);}
+.evt-card:hover{border-color:var(--accent);transform:translateY(-2px);}
 .evt-card-name{font-size:17px;font-weight:700;margin-bottom:6px;}
 .evt-card-meta{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1px;color:var(--muted);line-height:1.8;}
 .evt-badge{position:absolute;top:14px;right:14px;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;padding:4px 9px;background:rgba(184,240,96,.07);border:1px solid var(--border);color:var(--accent);}
-
 .empty{padding:56px;text-align:center;border:1px dashed var(--border);font-family:'DM Mono',monospace;font-size:12px;letter-spacing:2px;color:var(--muted);}
-
-.fcard{background:var(--s1);border:1px solid var(--border);padding:28px;max-width:520px;position:relative;}
-.fcard::before{content:'';display:block;width:3px;height:100%;background:var(--accent);position:absolute;left:0;top:0;}
-
+.fcard{background:var(--s1);border:1px solid var(--border);padding:28px;max-width:560px;position:relative;}
+.fcard::before{content:'';width:3px;height:100%;background:var(--accent);position:absolute;left:0;top:0;}
 .fg{margin-bottom:18px;}
 label{display:block;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--muted);margin-bottom:7px;}
 input[type=text],input[type=date],input[type=number],input[type=password],select{width:100%;background:var(--s2);border:1px solid var(--border);color:var(--text);font-family:'Syne',sans-serif;font-size:14px;padding:12px 14px;outline:none;transition:border-color .2s;-webkit-appearance:none;}
 input:focus,select:focus{border-color:var(--accent);}
 input::placeholder{color:var(--muted);}
 select option{background:var(--s2);}
-
 .btn{font-family:'Syne',sans-serif;font-weight:700;font-size:13px;letter-spacing:2px;padding:13px 28px;border:none;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:8px;}
 .btn-p{background:var(--accent);color:#080a07;}
 .btn-p:hover{background:var(--accent2);transform:translateY(-1px);box-shadow:0 6px 20px rgba(184,240,96,.3);}
@@ -91,44 +77,62 @@ select option{background:var(--s2);}
 .btn-o:hover{border-color:var(--accent);color:var(--accent);}
 .btn-full{width:100%;justify-content:center;}
 
+/* DETAIL VIEW */
 #detailView{display:none;}
 .det-header{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:28px;}
 .det-title{font-size:26px;font-weight:800;}
 .det-meta{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:4px;}
 .det-actions{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap;}
 
-.qr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(164px,1fr));gap:16px;margin-top:20px;}
-.qr-item{background:var(--s1);border:1px solid var(--border);padding:16px;text-align:center;transition:all .2s;}
-.qr-item.used{opacity:.4;border-color:var(--red);}
-.qr-wrap{background:#fff;padding:8px;display:inline-block;margin-bottom:10px;}
-.qr-id{font-family:'DM Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:.5px;word-break:break-all;line-height:1.5;}
-.qr-status{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;margin-top:6px;}
-.qr-item.used .qr-status{color:var(--red);}
-.qr-item:not(.used) .qr-status{color:var(--accent2);}
+/* TICKET DESIGNER */
+.designer-wrap{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start;}
+@media(max-width:900px){.designer-wrap{grid-template-columns:1fr;}}
+
+.canvas-zone{background:var(--s1);border:1px solid var(--border);padding:20px;position:relative;}
+.canvas-hint{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--muted);margin-bottom:12px;text-align:center;}
+#ticketCanvas{display:block;max-width:100%;cursor:crosshair;border:1px dashed var(--border);}
+.canvas-overlay-msg{font-family:'DM Mono',monospace;font-size:11px;color:var(--accent);text-align:center;margin-top:10px;min-height:20px;}
+
+.designer-panel{background:var(--s1);border:1px solid var(--border);padding:24px;}
+.panel-section{margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid var(--border);}
+.panel-section:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.panel-title{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--accent);margin-bottom:14px;}
+
+/* Upload zone */
+.upload-zone{border:2px dashed var(--border);padding:32px 20px;text-align:center;cursor:pointer;transition:border-color .2s;background:var(--s2);}
+.upload-zone:hover{border-color:var(--accent);}
+.upload-zone input{display:none;}
+.upload-icon{font-size:32px;margin-bottom:8px;}
+.upload-label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--muted);}
+
+/* QR position indicator */
+.pos-indicator{background:var(--s2);border:1px solid var(--border);padding:12px 14px;font-family:'DM Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:1px;margin-top:8px;min-height:40px;}
+
+/* TICKETS PRINT GRID */
+#ticketsOutput{margin-top:32px;}
+.tickets-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;}
+.ticket-rendered{position:relative;background:#fff;overflow:hidden;}
+.ticket-rendered canvas{display:block;width:100%;height:auto;}
+.ticket-rendered img{display:block;width:100%;}
 
 /* SCAN PAGE */
 .scan-wrap{max-width:520px;margin:0 auto;}
-
-/* Camera box */
-.cam-box{position:relative;background:var(--s1);border:2px solid var(--border);overflow:hidden;aspect-ratio:1;max-width:320px;margin:0 auto 20px;}
-.cam-box::before{content:'';position:absolute;top:-1px;left:-1px;width:22px;height:22px;border-top:3px solid var(--accent);border-left:3px solid var(--accent);z-index:3;}
-.cam-box::after{content:'';position:absolute;bottom:-1px;right:-1px;width:22px;height:22px;border-bottom:3px solid var(--accent);border-right:3px solid var(--accent);z-index:3;}
-#camVideo{width:100%;height:100%;object-fit:cover;display:block;}
-#camCanvas{display:none;}
-.cam-laser{position:absolute;left:10%;right:10%;height:2px;background:linear-gradient(90deg,transparent,var(--red),transparent);box-shadow:0 0 8px var(--red);animation:laserScan 1.5s ease-in-out infinite;z-index:2;}
-@keyframes laserScan{0%,100%{top:20%}50%{top:80%}}
-.cam-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--muted);}
-.cam-placeholder .icon{font-size:48px;}
-.cam-placeholder p{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;text-align:center;padding:0 20px;}
-
 .scan-card{background:var(--s1);border:1px solid var(--border);padding:28px;position:relative;}
 .scan-card::before{content:'';position:absolute;top:-1px;left:-1px;width:18px;height:18px;border-top:2px solid var(--accent);border-left:2px solid var(--accent);}
 .scan-card::after{content:'';position:absolute;bottom:-1px;right:-1px;width:18px;height:18px;border-bottom:2px solid var(--accent);border-right:2px solid var(--accent);}
-
+.cam-box{position:relative;background:#000;overflow:hidden;aspect-ratio:1;max-width:300px;margin:0 auto 16px;border:1px solid var(--border);}
+.cam-box::before{content:'';position:absolute;top:-1px;left:-1px;width:20px;height:20px;border-top:2px solid var(--accent);border-left:2px solid var(--accent);z-index:3;}
+.cam-box::after{content:'';position:absolute;bottom:-1px;right:-1px;width:20px;height:20px;border-bottom:2px solid var(--accent);border-right:2px solid var(--accent);z-index:3;}
+#camVideo{width:100%;height:100%;object-fit:cover;display:block;}
+#camCanvas{display:none;}
+.cam-laser{position:absolute;left:8%;right:8%;height:2px;background:linear-gradient(90deg,transparent,var(--red),transparent);box-shadow:0 0 8px var(--red);animation:laserScan 1.5s ease-in-out infinite;z-index:2;}
+@keyframes laserScan{0%,100%{top:15%}50%{top:85%}}
+.cam-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--muted);}
+.cam-ph .icon{font-size:42px;}
+.cam-ph p{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-align:center;padding:0 16px;}
 .divider{display:flex;align-items:center;gap:12px;margin:16px 0;color:var(--muted);}
 .divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border);}
 .divider span{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;}
-
 .result-box{margin-top:20px;padding:18px;border:1px solid var(--border);display:none;}
 .result-box.ok{border-color:var(--accent);background:rgba(184,240,96,.04);}
 .result-box.fail{border-color:var(--red);background:rgba(255,69,69,.04);}
@@ -139,21 +143,21 @@ select option{background:var(--s2);}
 .res-label.warn{color:var(--orange);}
 .res-info{font-size:13px;color:var(--muted);line-height:1.8;white-space:pre-line;}
 
-/* Flash animation */
-@keyframes flashGreen{0%,100%{background:var(--bg)}50%{background:rgba(184,240,96,.15)}}
-@keyframes flashRed{0%,100%{background:var(--bg)}50%{background:rgba(255,69,69,.15)}}
-.flash-ok{animation:flashGreen .4s ease;}
-.flash-fail{animation:flashRed .4s ease;}
-
 .toast{position:fixed;bottom:24px;right:24px;z-index:9000;background:var(--s1);border:1px solid var(--accent);font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--accent);padding:12px 20px;transform:translateY(60px);opacity:0;transition:all .3s;pointer-events:none;}
 .toast.on{transform:translateY(0);opacity:1;}
 
+@keyframes flashGreen{0%,100%{background:var(--bg)}50%{background:rgba(184,240,96,.15)}}
+@keyframes flashRed{0%,100%{background:var(--bg)}50%{background:rgba(255,69,69,.15)}}
+.fl-ok{animation:flashGreen .4s ease;}
+.fl-fail{animation:flashRed .4s ease;}
+
+/* PRINT */
 @media print{
-  body>*:not(#app){display:none!important;}
-  .nav,.tabs,.det-header,.stats,.scan-wrap{display:none!important;}
-  .qr-grid{grid-template-columns:repeat(4,1fr);}
-  .qr-item{page-break-inside:avoid;border:1px solid #ccc;}
-  .qr-item.used{opacity:1;}
+  #intro,#app .nav,#app .tabs,.det-header,.det-actions,.stats,.designer-wrap,.canvas-zone,.designer-panel,.pg-tag,.pg-title,#page-scan,#page-create,#listView,.scan-wrap{display:none!important;}
+  #app,#page-home,#detailView,#ticketsOutput{display:block!important;}
+  body{background:#fff;color:#000;}
+  #ticketsOutput .tickets-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}
+  .ticket-rendered{page-break-inside:avoid;break-inside:avoid;}
 }
 @media(max-width:600px){
   .nav{padding:14px 16px;}
@@ -173,10 +177,10 @@ select option{background:var(--s2);}
     <div class="iname">SecurePass</div>
     <div class="isub">BILLETTERIE &amp; CONTRÔLE D'ACCÈS</div>
     <div class="ipills">
-      <div class="pill">✓ QR UNIQUE / TICKET</div>
+      <div class="pill">✓ DESIGN TICKET CUSTOM</div>
+      <div class="pill">✓ QR PLACEMENT LIBRE</div>
       <div class="pill">✓ SCAN CAMÉRA</div>
       <div class="pill">✓ DÉSACTIVATION AUTO</div>
-      <div class="pill">✓ CODE SECRET</div>
     </div>
   </div>
   <div class="iloader">
@@ -190,9 +194,9 @@ select option{background:var(--s2);}
   <nav class="nav">
     <div class="nav-logo">Secure<em>Pass</em></div>
     <div class="tabs">
-      <button class="tab on"  id="tab-home"   onclick="goTab('home')">ÉVÉNEMENTS</button>
-      <button class="tab"     id="tab-create" onclick="goTab('create')">CRÉER</button>
-      <button class="tab"     id="tab-scan"   onclick="goTab('scan')">SCANNER</button>
+      <button class="tab on" id="tab-home"   onclick="goTab('home')">ÉVÉNEMENTS</button>
+      <button class="tab"    id="tab-create" onclick="goTab('create')">CRÉER</button>
+      <button class="tab"    id="tab-scan"   onclick="goTab('scan')">SCANNER</button>
     </div>
   </nav>
 
@@ -208,24 +212,81 @@ select option{background:var(--s2);}
       </div>
       <div id="evtList"></div>
     </div>
+
     <div id="detailView">
       <div class="det-header">
         <button class="btn btn-o" onclick="backToList()">← RETOUR</button>
-        <div style="flex:1;min-width:180px;">
+        <div style="flex:1;min-width:160px;">
           <div class="det-title" id="det-name"></div>
           <div class="det-meta"  id="det-meta"></div>
         </div>
         <div class="det-actions">
-          <button class="btn btn-o" onclick="window.print()">🖨 IMPRIMER</button>
+          <button class="btn btn-p" onclick="window.print()">🖨 IMPRIMER TICKETS</button>
           <button class="btn btn-d" onclick="deleteEvt()">🗑 SUPPRIMER</button>
         </div>
       </div>
+
       <div class="stats">
         <div class="sbox"><div class="sbox-n" id="det-total">0</div><div class="sbox-l">TOTAL</div></div>
         <div class="sbox"><div class="sbox-n" id="det-used">0</div><div class="sbox-l">UTILISÉS</div></div>
         <div class="sbox"><div class="sbox-n" id="det-left">0</div><div class="sbox-l">RESTANTS</div></div>
       </div>
-      <div id="qrGrid" class="qr-grid"></div>
+
+      <!-- TICKET DESIGNER -->
+      <div class="designer-wrap" id="designerWrap">
+        <div class="canvas-zone">
+          <div class="canvas-hint">👆 CLIQUEZ SUR LE TICKET POUR POSITIONNER LE QR CODE</div>
+          <canvas id="ticketCanvas"></canvas>
+          <div class="canvas-overlay-msg" id="canvasMsg">Uploadez d'abord une image de ticket →</div>
+        </div>
+
+        <div class="designer-panel">
+          <div class="panel-section">
+            <div class="panel-title">1. IMAGE DU TICKET</div>
+            <div class="upload-zone" onclick="document.getElementById('ticketUpload').click()">
+              <input type="file" id="ticketUpload" accept="image/*" onchange="loadTicketImage(this)">
+              <div class="upload-icon">🖼</div>
+              <div class="upload-label">CLIQUER POUR UPLOADER<br>JPG / PNG / WEBP</div>
+            </div>
+          </div>
+
+          <div class="panel-section">
+            <div class="panel-title">2. POSITION DU QR CODE</div>
+            <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:1px;margin-bottom:8px;">Cliquez sur l'aperçu du ticket pour choisir l'emplacement exact</div>
+            <div class="pos-indicator" id="posIndicator">Aucune position sélectionnée</div>
+          </div>
+
+          <div class="panel-section">
+            <div class="panel-title">3. TAILLE DU QR CODE</div>
+            <div class="fg" style="margin-bottom:0;">
+              <input type="range" id="qrSize" min="60" max="200" value="100" oninput="updateQRPreview()" style="width:100%;accent-color:var(--accent);background:none;border:none;padding:4px 0;">
+              <div style="display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);margin-top:4px;">
+                <span>PETIT</span><span id="qrSizeVal">100px</span><span>GRAND</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-section">
+            <div class="panel-title">4. GÉNÉRER LES TICKETS</div>
+            <button class="btn btn-p btn-full" onclick="generateAllTickets()">⚡ GÉNÉRER TOUS LES TICKETS</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- OUTPUT TICKETS -->
+      <div id="ticketsOutput" style="display:none;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin:32px 0 16px;flex-wrap:wrap;gap:12px;">
+          <div>
+            <div class="pg-tag">// TICKETS GÉNÉRÉS</div>
+            <div style="font-size:20px;font-weight:800;" id="outputTitle"></div>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <button class="btn btn-o" onclick="document.getElementById('ticketsOutput').style.display='none';document.getElementById('designerWrap').style.display='grid';">✏ MODIFIER</button>
+            <button class="btn btn-p" onclick="window.print()">🖨 IMPRIMER</button>
+          </div>
+        </div>
+        <div class="tickets-grid" id="ticketsGrid"></div>
+      </div>
     </div>
   </div>
 
@@ -236,14 +297,15 @@ select option{background:var(--s2);}
     <div class="fcard">
       <div class="fg"><label>NOM *</label><input type="text" id="f-name" placeholder="ex : Soirée Gala 2025"></div>
       <div class="fg"><label>DATE</label><input type="date" id="f-date"></div>
-      <div class="fg"><label>LIEU</label><input type="text" id="f-lieu" placeholder="ex : Salle Pleyel, Paris"></div>
-      <div class="fg"><label>NOMBRE DE TICKETS *</label><input type="number" id="f-count" min="1" max="500" placeholder="ex : 150"></div>
+      <div class="fg"><label>LIEU</label><input type="text" id="f-lieu" placeholder="ex : Palais des Sports, Ouaga"></div>
+      <div class="fg"><label>PRIX DU TICKET (FCFA)</label><input type="number" id="f-price" placeholder="ex : 5000"></div>
+      <div class="fg"><label>NOMBRE DE TICKETS *</label><input type="number" id="f-count" min="1" max="1000" placeholder="ex : 200"></div>
       <div class="fg">
         <label>CODE SECRET ORGANISATEUR *</label>
         <input type="password" id="f-secret" placeholder="Code pour valider les tickets">
-        <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);margin-top:6px;">⚠ Notez ce code — requis pour scanner</div>
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);margin-top:6px;">⚠ Notez ce code — requis pour scanner le jour J</div>
       </div>
-      <button class="btn btn-p btn-full" onclick="createEvt()">⚡ GÉNÉRER LES TICKETS</button>
+      <button class="btn btn-p btn-full" onclick="createEvt()">⚡ CRÉER L'ÉVÉNEMENT</button>
     </div>
   </div>
 
@@ -252,49 +314,46 @@ select option{background:var(--s2);}
     <div class="pg-tag">// CONTRÔLE D'ACCÈS</div>
     <div class="pg-title">Scanner un <b>ticket</b></div>
     <div class="scan-wrap">
-
-      <!-- Step 1: choose event + enter secret -->
       <div class="scan-card" style="margin-bottom:16px;">
         <div class="fg">
-          <label>1. SÉLECTIONNER L'ÉVÉNEMENT</label>
+          <label>1. ÉVÉNEMENT</label>
           <select id="sc-evt"><option value="">— Choisir —</option></select>
         </div>
-        <div class="fg">
-          <label>2. CODE SECRET ORGANISATEUR</label>
+        <div class="fg" style="margin-bottom:0;">
+          <label>2. CODE SECRET</label>
           <input type="password" id="sc-secret" placeholder="Votre code secret">
         </div>
-        <button class="btn btn-p btn-full" onclick="startScan()">📷 ACTIVER LA CAMÉRA</button>
       </div>
 
-      <!-- Camera view -->
-      <div id="camSection" style="display:none;">
+      <div style="display:flex;gap:10px;margin-bottom:16px;">
+        <button class="btn btn-p" style="flex:1;justify-content:center;" onclick="startScan()">📷 ACTIVER CAMÉRA</button>
+        <button class="btn btn-o" style="flex:1;justify-content:center;" onclick="stopScan()">⏹ ARRÊTER</button>
+      </div>
+
+      <div id="camSection" style="display:none;margin-bottom:16px;">
         <div class="cam-box" id="camBox">
           <video id="camVideo" playsinline autoplay muted></video>
           <canvas id="camCanvas"></canvas>
           <div class="cam-laser"></div>
-          <div class="cam-placeholder" id="camPlaceholder">
+          <div class="cam-ph" id="camPh">
             <div class="icon">📷</div>
-            <p>INITIALISATION CAMÉRA…</p>
+            <p>INITIALISATION…</p>
           </div>
         </div>
+      </div>
 
-        <div class="divider"><span>OU ENTRER MANUELLEMENT</span></div>
-
+      <div class="scan-card">
+        <div class="divider"><span>OU SAISIE MANUELLE</span></div>
         <div class="fg">
           <label>ID DU TICKET</label>
           <input type="text" id="sc-id" placeholder="ex : TKT-AB12CD34" autocomplete="off" oninput="this.value=this.value.toUpperCase()">
         </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
-          <button class="btn btn-p" style="flex:1;justify-content:center;" onclick="manualScan()">🔍 VÉRIFIER &amp; DÉSACTIVER</button>
-          <button class="btn btn-o" style="flex:1;justify-content:center;" onclick="stopScan()">⏹ ARRÊTER CAM</button>
-        </div>
-
+        <button class="btn btn-p btn-full" onclick="manualScan()">🔍 VÉRIFIER &amp; DÉSACTIVER</button>
         <div class="result-box" id="resultBox">
           <div class="res-label" id="resLabel"></div>
           <div class="res-info"  id="resInfo"></div>
         </div>
       </div>
-
     </div>
   </div>
 </div>
@@ -302,22 +361,31 @@ select option{background:var(--s2);}
 <div class="toast" id="toast"></div>
 
 <script>
-// ── DB ──
+// ════════════════════════════════
+//  DB
+// ════════════════════════════════
 function loadDB(){try{return JSON.parse(localStorage.getItem('sp_db')||'{"events":{}}')}catch(e){return{events:{}}}}
 function saveDB(db){localStorage.setItem('sp_db',JSON.stringify(db))}
 function uid(p){return p+'-'+Math.random().toString(36).substr(2,8).toUpperCase()}
-function fmt(iso){if(!iso)return '';return new Date(iso).toLocaleString('fr-FR')}
-function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3000)}
+function fmt(iso){if(!iso)return'';return new Date(iso).toLocaleString('fr-FR')}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3200)}
 
-// ── INTRO ──
+// ════════════════════════════════
+//  INTRO
+// ════════════════════════════════
 setTimeout(()=>{
   const intro=document.getElementById('intro');
-  intro.style.transition='opacity .7s';
-  intro.style.opacity='0';
-  setTimeout(()=>{intro.style.display='none';document.getElementById('app').style.display='block';renderHome();refreshScanSelect()},700);
+  intro.style.transition='opacity .7s';intro.style.opacity='0';
+  setTimeout(()=>{
+    intro.style.display='none';
+    document.getElementById('app').style.display='block';
+    renderHome();refreshScanSelect();
+  },700);
 },10000);
 
-// ── TABS ──
+// ════════════════════════════════
+//  TABS
+// ════════════════════════════════
 function goTab(name){
   ['home','create','scan'].forEach(n=>{
     document.getElementById('page-'+n).classList.toggle('on',n===name);
@@ -327,11 +395,15 @@ function goTab(name){
   if(name==='scan'){refreshScanSelect();if(scanning)stopScan();}
 }
 
-// ── HOME ──
+// ════════════════════════════════
+//  HOME / EVENT LIST
+// ════════════════════════════════
 let currentEvtId=null;
+
 function renderHome(){
   const db=loadDB();const evts=Object.values(db.events);
-  let tot=0,us=0;evts.forEach(e=>{const t=Object.values(e.tickets);tot+=t.length;us+=t.filter(x=>x.used).length});
+  let tot=0,us=0;
+  evts.forEach(e=>{const t=Object.values(e.tickets);tot+=t.length;us+=t.filter(x=>x.used).length});
   document.getElementById('gs-ev').textContent=evts.length;
   document.getElementById('gs-tk').textContent=tot;
   document.getElementById('gs-us').textContent=us;
@@ -342,7 +414,12 @@ function renderHome(){
     return`<div class="evt-card" onclick="openEvt('${ev.id}')">
       <div class="evt-badge">${used}/${tks.length}</div>
       <div class="evt-card-name">${ev.name}</div>
-      <div class="evt-card-meta">${ev.date?'📅 '+ev.date+'<br>':''}${ev.lieu?'📍 '+ev.lieu+'<br>':''}🎫 ${tks.length} tickets · ${used} validés</div>
+      <div class="evt-card-meta">
+        ${ev.date?'📅 '+ev.date+'<br>':''}
+        ${ev.lieu?'📍 '+ev.lieu+'<br>':''}
+        ${ev.price?'💰 '+Number(ev.price).toLocaleString('fr-FR')+' FCFA<br>':''}
+        🎫 ${tks.length} tickets · ${used} validés
+      </div>
     </div>`;
   }).join('')+'</div>';
 }
@@ -358,7 +435,13 @@ function openEvt(id){
   document.getElementById('det-total').textContent=tks.length;
   document.getElementById('det-used').textContent=used;
   document.getElementById('det-left').textContent=tks.length-used;
-  renderQR(ev);
+  // reset designer
+  ticketImg=null;qrX=null;qrY=null;
+  document.getElementById('ticketsOutput').style.display='none';
+  document.getElementById('designerWrap').style.display='grid';
+  document.getElementById('posIndicator').textContent='Aucune position sélectionnée';
+  document.getElementById('canvasMsg').textContent='Uploadez d\'abord une image de ticket →';
+  clearCanvas();
 }
 
 function backToList(){
@@ -366,20 +449,6 @@ function backToList(){
   document.getElementById('listView').style.display='block';
   document.getElementById('detailView').style.display='none';
   renderHome();
-}
-
-function renderQR(ev){
-  const grid=document.getElementById('qrGrid');grid.innerHTML='';
-  Object.values(ev.tickets).forEach(tk=>{
-    const item=document.createElement('div');
-    item.className='qr-item'+(tk.used?' used':'');item.id='qi-'+tk.id;
-    const wrap=document.createElement('div');wrap.className='qr-wrap';
-    const qrEl=document.createElement('div');wrap.appendChild(qrEl);
-    const idEl=document.createElement('div');idEl.className='qr-id';idEl.textContent=tk.id;
-    const stEl=document.createElement('div');stEl.className='qr-status';stEl.textContent=tk.used?'UTILISÉ':'VALIDE';
-    item.append(wrap,idEl,stEl);grid.appendChild(item);
-    new QRCode(qrEl,{text:tk.id,width:140,height:140,colorDark:'#000000',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
-  });
 }
 
 function updateDetStats(){
@@ -397,25 +466,202 @@ function deleteEvt(){
   toast('✓ Événement supprimé');backToList();
 }
 
-// ── CREATE ──
+// ════════════════════════════════
+//  CREATE EVENT
+// ════════════════════════════════
 function createEvt(){
   const name=document.getElementById('f-name').value.trim();
   const date=document.getElementById('f-date').value;
   const lieu=document.getElementById('f-lieu').value.trim();
+  const price=document.getElementById('f-price').value;
   const count=parseInt(document.getElementById('f-count').value)||0;
   const secret=document.getElementById('f-secret').value;
-  if(!name){toast('⚠ Entrez le nom');return}
-  if(!count||count<1||count>500){toast('⚠ Entre 1 et 500 tickets');return}
+  if(!name){toast('⚠ Entrez le nom de l\'événement');return}
+  if(!count||count<1||count>1000){toast('⚠ Entre 1 et 1000 tickets');return}
   if(!secret){toast('⚠ Entrez un code secret');return}
   const db=loadDB();const evtId=uid('EVT');const tickets={};
   for(let i=0;i<count;i++){const tid=uid('TKT');tickets[tid]={id:tid,used:false,usedAt:null}}
-  db.events[evtId]={id:evtId,name,date,lieu,secret,tickets,createdAt:new Date().toISOString()};
+  db.events[evtId]={id:evtId,name,date,lieu,price,secret,tickets,createdAt:new Date().toISOString()};
   saveDB(db);toast(`✓ ${count} tickets générés !`);
-  ['f-name','f-date','f-lieu','f-count','f-secret'].forEach(id=>document.getElementById(id).value='');
+  ['f-name','f-date','f-lieu','f-price','f-count','f-secret'].forEach(id=>document.getElementById(id).value='');
   goTab('home');setTimeout(()=>openEvt(evtId),200);
 }
 
-// ── SCAN SELECT ──
+// ════════════════════════════════
+//  TICKET DESIGNER
+// ════════════════════════════════
+let ticketImg=null, qrX=null, qrY=null;
+const canvas=document.getElementById('ticketCanvas');
+const ctx=canvas.getContext('2d');
+
+function clearCanvas(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  if(!ticketImg){canvas.width=600;canvas.height=280;ctx.fillStyle='#1a2016';ctx.fillRect(0,0,canvas.width,canvas.height);}
+}
+
+function loadTicketImage(input){
+  const file=input.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const img=new Image();
+    img.onload=()=>{
+      ticketImg=img;
+      // fit canvas to image keeping max width 700
+      const maxW=700;
+      const scale=img.width>maxW?maxW/img.width:1;
+      canvas.width=img.width*scale;
+      canvas.height=img.height*scale;
+      redrawCanvas();
+      document.getElementById('canvasMsg').textContent='👆 Cliquez pour placer le QR code';
+      toast('✓ Image chargée — cliquez pour placer le QR');
+    };
+    img.src=e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function redrawCanvas(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  if(ticketImg)ctx.drawImage(ticketImg,0,0,canvas.width,canvas.height);
+  if(qrX!==null&&qrY!==null){
+    const sz=parseInt(document.getElementById('qrSize').value);
+    // Draw white bg + placeholder QR indicator
+    ctx.fillStyle='rgba(255,255,255,0.92)';
+    ctx.fillRect(qrX-sz/2,qrY-sz/2,sz,sz);
+    // Draw QR pattern hint (just border + label)
+    ctx.strokeStyle='#b8f060';ctx.lineWidth=2;
+    ctx.strokeRect(qrX-sz/2,qrY-sz/2,sz,sz);
+    ctx.fillStyle='#080a07';ctx.font=`bold ${Math.max(10,sz*0.12)}px monospace`;
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText('QR CODE',qrX,qrY);
+  }
+}
+
+function updateQRPreview(){
+  const sz=parseInt(document.getElementById('qrSize').value);
+  document.getElementById('qrSizeVal').textContent=sz+'px';
+  redrawCanvas();
+}
+
+canvas.addEventListener('click',e=>{
+  if(!ticketImg){toast('⚠ Uploadez d\'abord une image de ticket');return}
+  const rect=canvas.getBoundingClientRect();
+  const scaleX=canvas.width/rect.width;
+  const scaleY=canvas.height/rect.height;
+  qrX=Math.round((e.clientX-rect.left)*scaleX);
+  qrY=Math.round((e.clientY-rect.top)*scaleY);
+  const pctX=Math.round(qrX/canvas.width*100);
+  const pctY=Math.round(qrY/canvas.height*100);
+  document.getElementById('posIndicator').textContent=`X: ${pctX}% · Y: ${pctY}% ✓`;
+  document.getElementById('canvasMsg').textContent='✓ Position enregistrée — ajustez si besoin';
+  redrawCanvas();
+  toast('✓ Position du QR enregistrée !');
+});
+
+// ════════════════════════════════
+//  GENERATE ALL TICKETS
+// ════════════════════════════════
+function generateAllTickets(){
+  if(!ticketImg){toast('⚠ Uploadez d\'abord une image de ticket');return}
+  if(qrX===null){toast('⚠ Cliquez sur le ticket pour placer le QR code');return}
+  if(!currentEvtId){toast('⚠ Aucun événement sélectionné');return}
+
+  const db=loadDB();const ev=db.events[currentEvtId];if(!ev)return;
+  const tickets=Object.values(ev.tickets);
+  const sz=parseInt(document.getElementById('qrSize').value);
+
+  const grid=document.getElementById('ticketsGrid');
+  grid.innerHTML='<div style="font-family:\'DM Mono\',monospace;font-size:11px;letter-spacing:2px;color:var(--muted);padding:20px;">⏳ GÉNÉRATION EN COURS…</div>';
+  document.getElementById('ticketsOutput').style.display='block';
+  document.getElementById('designerWrap').style.display='none';
+  document.getElementById('outputTitle').textContent=`${tickets.length} tickets — ${ev.name}`;
+
+  // Generate one by one using requestAnimationFrame to not freeze
+  grid.innerHTML='';
+  let i=0;
+  toast(`⚡ Génération de ${tickets.length} tickets…`);
+
+  // Generate QR as a data URL using an offscreen canvas directly
+  function makeQRDataURL(text, size){
+    return new Promise(resolve=>{
+      const tmpDiv=document.createElement('div');
+      tmpDiv.style.cssText='position:absolute;left:-9999px;top:-9999px;';
+      document.body.appendChild(tmpDiv);
+      new QRCode(tmpDiv,{text,width:size,height:size,colorDark:'#000000',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+      // QRCode.js creates a canvas first, then an img — wait for img
+      function check(){
+        const qrCanvas=tmpDiv.querySelector('canvas');
+        const qrImg=tmpDiv.querySelector('img');
+        if(qrCanvas){
+          // use canvas directly → always ready
+          resolve({el:qrCanvas, done:()=>document.body.removeChild(tmpDiv)});
+        } else if(qrImg && qrImg.complete && qrImg.naturalWidth>0){
+          resolve({el:qrImg, done:()=>document.body.removeChild(tmpDiv)});
+        } else if(qrImg){
+          qrImg.onload=()=>resolve({el:qrImg, done:()=>document.body.removeChild(tmpDiv)});
+          qrImg.onerror=()=>resolve({el:null, done:()=>document.body.removeChild(tmpDiv)});
+        } else {
+          setTimeout(check, 50);
+        }
+      }
+      setTimeout(check, 30);
+    });
+  }
+
+  async function nextTicket(){
+    if(i>=tickets.length){
+      toast(`✓ ${tickets.length} tickets prêts à imprimer !`);
+      return;
+    }
+    const tk=tickets[i];i++;
+
+    const tc=document.createElement('canvas');
+    tc.width=canvas.width; tc.height=canvas.height;
+    const tctx=tc.getContext('2d');
+    tctx.drawImage(ticketImg,0,0,tc.width,tc.height);
+
+    const {el:qrEl, done}=await makeQRDataURL(tk.id, sz);
+    if(qrEl){
+      tctx.drawImage(qrEl, qrX-sz/2, qrY-sz/2, sz, sz);
+      // ID label under QR
+      tctx.fillStyle='rgba(0,0,0,0.7)';
+      tctx.fillRect(qrX-sz/2, qrY+sz/2, sz, 15);
+      tctx.fillStyle='#ffffff';
+      tctx.font='bold 9px monospace';
+      tctx.textAlign='center';
+      tctx.textBaseline='middle';
+      tctx.fillText(tk.id, qrX, qrY+sz/2+7);
+    }
+    done();
+
+    const wrapper=document.createElement('div');
+    wrapper.className='ticket-rendered';
+    wrapper.style.border='1px solid #ddd';
+    const img=document.createElement('img');
+    img.src=tc.toDataURL('image/png');
+    img.style.width='100%';
+    img.alt=tk.id;
+    // click to download individual ticket
+    img.title='Cliquer pour télécharger ce ticket';
+    img.style.cursor='pointer';
+    img.onclick=()=>{
+      const a=document.createElement('a');
+      a.href=img.src;
+      a.download=tk.id+'.png';
+      a.click();
+    };
+    wrapper.appendChild(img);
+    grid.appendChild(wrapper);
+
+    setTimeout(nextTicket, 20);
+  }
+
+  nextTicket();
+}
+
+// ════════════════════════════════
+//  SCAN
+// ════════════════════════════════
 function refreshScanSelect(){
   const db=loadDB();const sel=document.getElementById('sc-evt');
   const cur=sel.value;sel.innerHTML='<option value="">— Choisir —</option>';
@@ -423,44 +669,6 @@ function refreshScanSelect(){
     const o=document.createElement('option');o.value=ev.id;o.textContent=ev.name;
     if(ev.id===cur)o.selected=true;sel.appendChild(o);
   });
-}
-
-// ── CORE: process a scanned ticket ID ──
-function processTicket(tickId){
-  tickId=tickId.trim().toUpperCase();
-  const db=loadDB();
-  const evtId=document.getElementById('sc-evt').value;
-  const secret=document.getElementById('sc-secret').value;
-
-  if(!evtId){showResult('fail','⚠ ERREUR','Sélectionnez un événement en haut.');return false}
-  if(!secret){showResult('fail','⚠ ERREUR','Entrez votre code secret.');return false}
-  const ev=db.events[evtId];
-  if(!ev){showResult('fail','✗ ERREUR','Événement introuvable.');return false}
-  if(ev.secret!==secret){showResult('fail','✗ CODE INCORRECT','Code secret invalide.');flashBody('fail');return false}
-
-  const tk=ev.tickets[tickId];
-  if(!tk){showResult('fail','✗ TICKET INVALIDE',`Le ticket "${tickId}" n'existe pas pour cet événement.`);flashBody('fail');return false}
-
-  if(tk.used){
-    showResult('warn','⚠ DÉJÀ UTILISÉ',`Ce ticket a déjà été scanné.\nDate : ${fmt(tk.usedAt)}`);
-    flashBody('fail');return false;
-  }
-
-  // ✅ VALID → auto-deactivate
-  tk.used=true;tk.usedAt=new Date().toISOString();saveDB(db);
-  showResult('ok','✓ ACCÈS AUTORISÉ',`Événement : ${ev.name}\nTicket : ${tickId}\n✓ Ticket désactivé automatiquement\nÀ : ${fmt(tk.usedAt)}`);
-  flashBody('ok');
-  // update QR grid if visible
-  const qi=document.getElementById('qi-'+tickId);
-  if(qi){qi.className='qr-item used';const s=qi.querySelector('.qr-status');if(s)s.textContent='UTILISÉ';}
-  if(currentEvtId===evtId)updateDetStats();
-  return true;
-}
-
-function manualScan(){
-  const id=document.getElementById('sc-id').value;
-  if(!id){toast('⚠ Entrez un ID de ticket');return}
-  processTicket(id);
 }
 
 function showResult(type,label,info){
@@ -472,14 +680,41 @@ function showResult(type,label,info){
   box.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 
-function flashBody(type){
-  document.body.classList.remove('flash-ok','flash-fail');
-  void document.body.offsetWidth;
-  document.body.classList.add(type==='ok'?'flash-ok':'flash-fail');
-  setTimeout(()=>document.body.classList.remove('flash-ok','flash-fail'),400);
+function processTicket(tickId){
+  tickId=tickId.trim().toUpperCase();
+  const db=loadDB();
+  const evtId=document.getElementById('sc-evt').value;
+  const secret=document.getElementById('sc-secret').value;
+  if(!evtId){showResult('fail','⚠ ERREUR','Sélectionnez un événement.');return false}
+  if(!secret){showResult('fail','⚠ ERREUR','Entrez votre code secret.');return false}
+  const ev=db.events[evtId];
+  if(!ev){showResult('fail','✗ ERREUR','Événement introuvable.');return false}
+  if(ev.secret!==secret){showResult('fail','✗ CODE INCORRECT','Code secret invalide.');flashBody('fail');return false}
+  const tk=ev.tickets[tickId];
+  if(!tk){showResult('fail','✗ TICKET INVALIDE',`"${tickId}" n'existe pas pour cet événement.`);flashBody('fail');return false}
+  if(tk.used){showResult('warn','⚠ DÉJÀ UTILISÉ',`Scanné le : ${fmt(tk.usedAt)}`);flashBody('fail');return false}
+  // ✅ Valid → deactivate
+  tk.used=true;tk.usedAt=new Date().toISOString();saveDB(db);
+  showResult('ok','✓ ACCÈS AUTORISÉ',`Événement : ${ev.name}\nTicket : ${tickId}\n✓ Désactivé automatiquement\nÀ : ${fmt(tk.usedAt)}`);
+  flashBody('ok');
+  if(navigator.vibrate)navigator.vibrate([80,40,80]);
+  if(currentEvtId===evtId)updateDetStats();
+  return true;
 }
 
-// ── CAMERA SCAN ──
+function manualScan(){
+  const id=document.getElementById('sc-id').value;
+  if(!id){toast('⚠ Entrez un ID de ticket');return}
+  processTicket(id);
+}
+
+function flashBody(type){
+  document.body.classList.remove('fl-ok','fl-fail');
+  void document.body.offsetWidth;
+  document.body.classList.add(type==='ok'?'fl-ok':'fl-fail');
+  setTimeout(()=>document.body.classList.remove('fl-ok','fl-fail'),400);
+}
+
 let scanning=false,camStream=null,rafId=null,lastScan=0;
 
 function startScan(){
@@ -487,15 +722,10 @@ function startScan(){
   const secret=document.getElementById('sc-secret').value;
   if(!evtId){toast('⚠ Sélectionnez un événement');return}
   if(!secret){toast('⚠ Entrez votre code secret');return}
-
   document.getElementById('camSection').style.display='block';
-  document.getElementById('resultBox').style.display='none';
-
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-    document.getElementById('camPlaceholder').innerHTML='<div class="icon">❌</div><p>Caméra non disponible sur ce navigateur</p>';
-    return;
+    document.getElementById('camPh').innerHTML='<div class="icon">❌</div><p>CAMÉRA NON DISPONIBLE</p>';return;
   }
-
   navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:640},height:{ideal:640}}})
   .then(stream=>{
     camStream=stream;scanning=true;
@@ -503,36 +733,31 @@ function startScan(){
     video.srcObject=stream;
     video.onloadedmetadata=()=>{
       video.play();
-      document.getElementById('camPlaceholder').style.display='none';
+      document.getElementById('camPh').style.display='none';
       scanLoop();
     };
   })
-  .catch(err=>{
-    console.error(err);
-    document.getElementById('camPlaceholder').innerHTML=`<div class="icon">❌</div><p>ACCÈS CAMÉRA REFUSÉ<br>Autorisez la caméra dans votre navigateur</p>`;
+  .catch(()=>{
+    document.getElementById('camPh').innerHTML='<div class="icon">❌</div><p>ACCÈS CAMÉRA REFUSÉ<br>Autorisez la caméra dans votre navigateur</p>';
   });
 }
 
 function scanLoop(){
   if(!scanning)return;
   const video=document.getElementById('camVideo');
-  const canvas=document.getElementById('camCanvas');
+  const cv=document.getElementById('camCanvas');
   if(video.readyState===video.HAVE_ENOUGH_DATA){
-    canvas.width=video.videoWidth;canvas.height=video.videoHeight;
-    const ctx=canvas.getContext('2d');
-    ctx.drawImage(video,0,0,canvas.width,canvas.height);
-    const imageData=ctx.getImageData(0,0,canvas.width,canvas.height);
-    const code=jsQR(imageData.data,imageData.width,imageData.height,{inversionAttempts:'dontInvert'});
+    cv.width=video.videoWidth;cv.height=video.videoHeight;
+    const c=cv.getContext('2d');
+    c.drawImage(video,0,0,cv.width,cv.height);
+    const imgData=c.getImageData(0,0,cv.width,cv.height);
+    const code=jsQR(imgData.data,imgData.width,imgData.height,{inversionAttempts:'dontInvert'});
     if(code){
       const now=Date.now();
-      // debounce: don't process same scan twice within 3s
       if(now-lastScan>3000){
         lastScan=now;
-        const tickId=code.data.trim().toUpperCase();
-        document.getElementById('sc-id').value=tickId;
-        // Vibrate if supported
-        if(navigator.vibrate)navigator.vibrate([100,50,100]);
-        processTicket(tickId);
+        document.getElementById('sc-id').value=code.data.trim().toUpperCase();
+        processTicket(code.data);
       }
     }
   }
@@ -545,8 +770,8 @@ function stopScan(){
   if(camStream)camStream.getTracks().forEach(t=>t.stop());
   camStream=null;
   document.getElementById('camSection').style.display='none';
-  document.getElementById('camPlaceholder').style.display='flex';
-  document.getElementById('camVideo').srcObject=null;
+  document.getElementById('camPh').style.display='flex';
+  const v=document.getElementById('camVideo');if(v)v.srcObject=null;
 }
 </script>
 </body>
